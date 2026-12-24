@@ -16,7 +16,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@master
-    - uses: gaurav-nelson/github-action-markdown-link-check@v1
+    - uses: lycheeverse/lychee-action@v2
       with:
-        use-quiet-mode: 'yes'
-        use-verbose-mode: 'yes'
+        args: --no-progress --include-fragments --root-dir "${{ github.workspace }}" './**/*.md'
